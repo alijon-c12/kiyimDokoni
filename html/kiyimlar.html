@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kiyim Do'koni - Zamonaviy va Sifatli Kiyimlar Katalogi</title>
+
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Eng so'nggi urfdagi kiyimlar, kurtkalar, shifobaxsh va bejirim liboslar do'koni. Erkaklar, ayollar va bolalar kiyimlari 50% gacha aksiyada!" />
+  <meta name="keywords" content="kiyim dokoni, erkaklar kiyimi, ayollar kiyimi, aksiya, arzon kiyimlar, krossovka, hudi, kurtka" />
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/kiyimlar.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Top Navigation Bar -->
+    <header class="topbar">
+      <div class="brand-wrap" onclick="setNavTab('home')" style="cursor: pointer;">
+        <div class="brand-mark">KD</div>
+        <div>
+          <p class="brand-subtitle">Modern fashion store</p>
+          <h1>Kiyim Do'koni</h1>
+        </div>
+      </div>
+
+      <nav class="nav-links" aria-label="Asosiy navigatsiya">
+        <a href="#" class="nav-item active" data-target="home">Bosh sahifa</a>
+        <a href="#" class="nav-item" data-target="catalog">Kiyimlar</a>
+        <a href="#" class="nav-item" data-target="yangi">Yangi mahsulotlar</a>
+        <a href="#" class="nav-item" data-target="aksiya">Aksiya 🔥</a>
+      </nav>
+
+      <div class="top-actions">
+        <button class="icon-btn likes-header-btn" type="button" aria-label="Sevimlilar" onclick="activeCategory='Sevimlilar'; renderCategoryPills(); renderProducts();">
+          <span class="heart-icon">❤️</span>
+          <span class="count-badge" id="likeCount">0</span>
+        </button>
+        
+        <button class="icon-btn cart-btn" type="button" aria-label="Savatni ko'rsatish">
+          <span class="cart-icon">🛒</span>
+          <span class="count-badge primary-badge" id="cartCount">0</span>
+        </button>
+
+        <button class="logout-btn" id="logoutBtn" type="button">Chiqish</button>
+      </div>
+    </header>
+
+    <main class="catalog">
+      <!-- Dynamic Hero Section -->
+      <section class="hero" id="heroSection">
+        <div class="hero-text">
+          <p class="eyebrow">✨ Katta Bahor-Yoz Aksiyasi</p>
+          <h2>Zamonaviy va Bejirim Liboslar To'plami</h2>
+          <p>
+            50 dan ortiq premium sifatli kiyim-kechaklar, poyabzal va aksessuarlar. Eng qulay narxlar hamda O'zbekiston bo'ylab tezkor yetkazib berish xizmati!
+          </p>
+          <div class="hero-actions">
+            <button class="primary-btn" id="heroShopBtn" type="button">Xarid qilish 🛍️</button>
+            <button class="secondary-btn" id="heroViewAllBtn" type="button">Barcha kiyimlar</button>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="mini-stat">
+            <span>Jami mahsulotlar</span>
+            <strong>50+ ta</strong>
+          </div>
+          <div class="mini-stat">
+            <span>Mamnun mijozlar</span>
+            <strong>8.5K+</strong>
+          </div>
+          <div class="mini-stat">
+            <span>O'rtacha reyting</span>
+            <strong>4.9 / 5.0 ⭐</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- Search, Categories & Controls Bar -->
+      <section class="controls-bar">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" placeholder="Kiyim nomi, kategoriya yoki matoni qidiring..." />
+        </div>
+
+        <div class="sort-box">
+          <label for="sortSelect">Saralash:</label>
+          <select id="sortSelect">
+            <option value="default">Odatiy tartib</option>
+            <option value="price-asc">Narxi: Arzonroq</option>
+            <option value="price-desc">Narxi: Qimmatroq</option>
+            <option value="rating">Reyting bo'yicha</option>
+            <option value="discount">Eng katta chegirmalar</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Category Filter Pills -->
+      <div class="category-pills" id="categoryPills">
+        <!-- Rendered dynamically via JS -->
+      </div>
+
+      <!-- Main Products Catalog Section -->
+      <section class="products-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Tanlangan To'plam</p>
+            <h3 id="catalogTitle">Bosh sahifa — Mashhur liboslar</h3>
+          </div>
+          <span class="result-text" id="resultCount">Yuklanmoqda...</span>
+        </div>
+
+        <div class="products-grid" id="productsGrid">
+          <!-- 50+ Product Cards dynamically rendered here -->
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Cart Drawer Panel -->
+  <aside class="cart-panel" id="cartPanel" aria-hidden="true">
+    <div class="cart-header">
+      <h3>Xarid Savati 🛒</h3>
+      <button id="closeCart" class="close-cart" type="button" aria-label="Savatni yopish">×</button>
+    </div>
+
+    <div id="cartItems" class="cart-items">
+      <!-- Dynamic Cart Items -->
+    </div>
+
+    <div class="cart-footer">
+      <div class="total-row">
+        <span>Jami summa:</span>
+        <strong id="cartTotal">$0.00</strong>
+      </div>
+      <p class="shipping-note">🚚 Yetkazib berish respublika bo'ylab BEPUL</p>
+      <button class="checkout-btn" id="cartCheckoutBtn" type="button">Buyurtmani tasdiqlash ✨</button>
+    </div>
+  </aside>
+
+  <!-- PRODUCT DETAIL MODAL WITH COMMENTS & REVIEWS -->
+  <div class="modal-overlay" id="productDetailModal" aria-hidden="true">
+    <div class="modal-card product-detail-modal" role="dialog">
+      <button class="close-modal-btn" type="button" aria-label="Yopish">×</button>
+      
+      <div class="detail-body">
+        <!-- Left: Image Preview -->
+        <div class="detail-image-wrap">
+          <img id="modalProductImg" src="" alt="Mahsulot rasmi" />
+        </div>
+
+        <!-- Right: Specs & Actions -->
+        <div class="detail-info">
+          <span class="category" id="modalCategory">Kategoriya</span>
+          <h2 id="modalTitle">Kiyim nomi</h2>
+          
+          <div class="modal-rating-row">
+            <span class="stars" id="modalStars">★★★★★</span>
+            <span class="rating-text" id="modalRatingNum">4.9 (18 ta sharh)</span>
+          </div>
+
+          <div class="price-box modal-price-box">
+            <span class="price" id="modalPrice">$0.00</span>
+            <span class="old-price" id="modalOldPrice">$0.00</span>
+          </div>
+
+          <p class="description" id="modalDesc">Tavsif yuklanmoqda...</p>
+
+          <!-- Size Picker -->
+          <div class="picker-section">
+            <label>O'lchamni tanlang:</label>
+            <div class="chips-grid" id="modalSizes">
+              <!-- Dynamic size chips -->
+            </div>
+          </div>
+
+          <!-- Color Picker -->
+          <div class="picker-section">
+            <label>Rangni tanlang:</label>
+            <div class="color-chips-grid" id="modalColors">
+              <!-- Dynamic color chips -->
+            </div>
+          </div>
+
+          <!-- Quantity & Action Buttons -->
+          <div class="detail-action-row">
+            <div class="qty-counter">
+              <button type="button" id="detailQtyDec">-</button>
+              <input type="number" id="detailQty" value="1" min="1" readonly />
+              <button type="button" id="detailQtyInc">+</button>
+            </div>
+            
+            <button class="primary-btn add-to-cart-detail" id="detailAddToCartBtn" type="button">
+              Savatga qo'shish 🛒
+            </button>
+            
+            <button class="secondary-btn detail-like-btn" id="detailLikeBtn" type="button">
+              ♡ Sevimlilarga
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- COMMENTS AND REVIEWS SECTION -->
+      <div class="reviews-section">
+        <div class="reviews-header">
+          <h3>Mijozlar Fikri va Sharhlari</h3>
+        </div>
+
+        <!-- Add Review Form -->
+        <form class="add-comment-form" id="addCommentForm">
+          <h4>Izoh qoldirish</h4>
+          
+          <div class="form-row">
+            <div class="input-field">
+              <label for="commentAuthor">Ismingiz</label>
+              <input type="text" id="commentAuthor" placeholder="Masalan: Malika Rahimova" required />
+            </div>
+
+            <div class="input-field">
+              <label>Baho bering:</label>
+              <div class="star-picker" id="starPicker">
+                <span data-star="1" class="selected">★</span>
+                <span data-star="2" class="selected">★</span>
+                <span data-star="3" class="selected">★</span>
+                <span data-star="4" class="selected">★</span>
+                <span data-star="5" class="selected">★</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="input-field">
+            <label for="commentText">Sharhingiz</label>
+            <textarea id="commentText" rows="3" placeholder="Mahsulot sifati, matosi va mosligi haqida o'z fikringizni yozing..." required></textarea>
+          </div>
+
+          <button class="primary-btn submit-comment-btn" id="submitCommentBtn" type="submit">
+            Izohni chop etish 💬
+          </button>
+        </form>
+
+        <!-- Reviews List -->
+        <div class="reviews-list" id="modalReviewsList">
+          <!-- Dynamic reviews rendered here -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADDED TO CART NOTIFICATION MODAL -->
+  <div class="modal-overlay" id="cartNotificationModal" aria-hidden="true">
+    <div class="modal-card notification-modal">
+      <div class="notif-header">
+        <div class="success-check-icon">✓</div>
+        <h3>Savatga muvaffaqiyatli qo'shildi!</h3>
+      </div>
+      
+      <div class="notif-product-preview">
+        <img id="cartNotifImg" src="" alt="Thumbnail" />
+        <div>
+          <h4 id="cartNotifTitle">Mahsulot nomi</h4>
+          <p id="cartNotifMeta">O'lcham: S | Rang: Qora</p>
+          <strong id="cartNotifPrice">$0.00</strong>
+        </div>
+      </div>
+
+      <div class="notif-actions">
+        <button class="secondary-btn" id="continueShopNotifBtn" type="button">Xaridni davom ettirish</button>
+        <button class="primary-btn" id="viewCartNotifBtn" type="button">Savatni ko'rish 🛒</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHECKOUT FORM MODAL -->
+  <div class="modal-overlay" id="checkoutModal" aria-hidden="true">
+    <div class="modal-card checkout-modal">
+      <button class="close-modal-btn" type="button" aria-label="Yopish">×</button>
+      
+      <h3>Buyurtmani Rasmiylashtirish 📦</h3>
+      <p class="modal-subtitle">Yetkazib berish ma'lumotlarini kiriting va buyurtmani tasdiqlang.</p>
+
+      <form id="checkoutForm">
+        <div class="input-field">
+          <label for="checkoutName">Ism va Familyangiz</label>
+          <input type="text" id="checkoutName" placeholder="Muhammad Shodmonov" required />
+        </div>
+
+        <div class="input-field">
+          <label for="checkoutPhone">Telefon raqamingiz</label>
+          <input type="tel" id="checkoutPhone" placeholder="+998 90 123 45 67" required />
+        </div>
+
+        <div class="input-field">
+          <label for="checkoutAddress">Yetkazib berish manzili</label>
+          <input type="text" id="checkoutAddress" placeholder="Toshkent sh., Chilonzor tumani, 19-mavze..." required />
+        </div>
+
+        <div class="input-field">
+          <label for="checkoutPayment">To'lov turi</label>
+          <select id="checkoutPayment" required>
+            <option value="cash">Naqd pul (Eshik oldida)</option>
+            <option value="click">Click / Payme (Online)</option>
+            <option value="card">Bank kartasi orqali (Uzcard / Humo)</option>
+          </select>
+        </div>
+
+        <div class="checkout-summary-box">
+          <h4>Buyurtma tarkibi:</h4>
+          <div id="checkoutSummaryItems">
+            <!-- Dynamic summary items -->
+          </div>
+          <div class="summary-total-row">
+            <span>Jami to'lov:</span>
+            <strong id="checkoutTotalAmount">$0.00</strong>
+          </div>
+        </div>
+
+        <button class="primary-btn place-order-btn" id="placeOrderBtn" type="submit">
+          Buyurtmani joylashtirish 🚀
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ORDER SUCCESS MODAL -->
+  <div class="modal-overlay" id="orderSuccessModal" aria-hidden="true">
+    <div class="modal-card order-success-modal">
+      <div class="success-icon-wrap">🎉</div>
+      <h2>Buyurtmangiz Qabul Qilindi!</h2>
+      <p>Kiyim Do'koni xizmatidan foydalanganingiz uchun tashakkur.</p>
+
+      <div class="order-receipt-box">
+        <div class="receipt-row">
+          <span>Buyurtma raqami:</span>
+          <strong id="successOrderId">#KD-00000</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Qabul qiluvchi:</span>
+          <strong id="successCustomerName">Mijoz</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Manzil:</span>
+          <span id="successAddress">Toshkent</span>
+        </div>
+        <div class="receipt-row">
+          <span>Jami to'langan:</span>
+          <strong id="successTotal">$0.00</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Yetkazib berish vaqti:</span>
+          <span class="delivery-badge">12-24 soat ichida</span>
+        </div>
+      </div>
+
+      <button class="primary-btn close-modal-btn" type="button" style="width: 100%; margin-top: 18px;">
+        Bosh sahifaga qaytish 🏠
+      </button>
+    </div>
+  </div>
+
+  <script src="../js/kiyimlar.js"></script>
+</body>
+</html>

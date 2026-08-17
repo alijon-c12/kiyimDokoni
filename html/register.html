@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ro'yxatdan O'tish - Kiyim Do'koni</title>
+    <link rel="stylesheet" href="../css/login.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="container">
+  <div class="card">
+    <div class="brand">
+      <img src="../assets/logo.png" alt="logo" onerror="this.style.display='none'">
+      <h1>Kiyim Do'koni</h1>
+    </div>
+    <form id="registerForm" novalidate>
+      <h2 class="form-title">Yangi Akkaunt Yaratish</h2>
+      
+      <div class="input-group">
+        <label for="fullName">To'liq Ism</label>
+        <input type="text" id="fullName" name="fullName" placeholder="Muhammad Shodmonov" required>
+        <small class="error" aria-live="polite"></small>
+      </div>
+
+      <div class="input-group">
+        <label for="email">Email yoki telefon</label>
+        <input type="text" id="email" name="email" placeholder="you@misol.com yoki +998901234567" required>
+        <small class="error" aria-live="polite"></small>
+      </div>
+
+      <div class="input-group">
+        <label for="password">Parol</label>
+        <div class="password-wrap">
+          <input type="password" id="password" name="password" placeholder="Kamida 6 ta belgi" required>
+          <button type="button" class="toggle" aria-label="Parolni ko'rsatish"><span class="icon">👁️</span></button>
+        </div>
+        <small class="error" aria-live="polite"></small>
+      </div>
+
+      <div class="input-group">
+        <label for="confirmPassword">Parolni Tasdiqlash</label>
+        <div class="password-wrap">
+          <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Parolni qayta kiriting" required>
+          <button type="button" class="toggle confirm-toggle" aria-label="Parolni ko'rsatish"><span class="icon">👁️</span></button>
+        </div>
+        <small class="error" aria-live="polite"></small>
+      </div>
+
+      <label class="remember">
+        <input type="checkbox" id="agree" name="agree" required> 
+        <span>Men <a href="#" class="link">shartlar va shartlarga</a> rozimanman</span>
+      </label>
+
+      <button type="submit" class="btn">Ro'yxatdan O'tish</button>
+      <p class="signup">Allaqachon akkauntingiz bor? <a href="./login.html">Kirish</a></p>
+    </form>
+  </div>
+</div>
+<script src="../js/register.js"></script>
+</body>
+</html>

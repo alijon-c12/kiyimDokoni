@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kiyim Do'koni - Kirish</title>
+    <link rel="stylesheet" href="../css/login.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="container">
+  <div class="card">
+    <div class="brand">
+      <img src="../assets/logo.png" alt="logo" onerror="this.style.display='none'">
+      <h1>Kiyim Do'koni</h1>
+    </div>
+    <form id="loginForm" novalidate>
+      <div class="input-group">
+        <label for="firstName">Ism</label>
+        <input type="text" id="firstName" name="firstName" placeholder="Ali" required>
+        <small class="error" aria-live="polite"></small>
+      </div>
+      <div class="input-group">
+        <label for="lastName">Familya</label>
+        <input type="text" id="lastName" name="lastName" placeholder="Abdnabiyev" required>
+        <small class="error" aria-live="polite"></small>
+      </div>
+      <div class="input-group">
+        <label for="password">Parol</label>
+        <div class="password-wrap">
+          <input type="password" id="password" name="password" placeholder="Parolingizni kiriting" required>
+          <button type="button" class="toggle" aria-label="Parolni ko'rsatish"><span class="icon">👁️</span></button>
+        </div>
+        <small class="error" aria-live="polite"></small>
+      </div>
+      <div class="actions">
+        <label class="remember"><input type="checkbox" id="remember"> Meni eslab qol</label>
+        <a href="./forgot-password.html" class="forgot">Parolni unutdingiz?</a>
+      </div>
+      <button type="submit" class="btn">Kirish</button>
+    </form>
+  </div>
+</div>
+
+<div id="loginSuccessModal" class="modal-overlay" aria-hidden="true">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-icon">✓</div>
+    <h2 id="modalTitle">Muvaffaqiyatli kirish</h2>
+    <p id="modalMessage">Kiyimlar bo'limiga o'tilmoqda...</p>
+    <button type="button" id="modalClose" class="modal-btn">OK</button>
+  </div>
+</div>
+
+<script src="../js/login.js"></script>
+</body>
+</html> 
